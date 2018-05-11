@@ -82,10 +82,10 @@ var userInteractionTree = guard( () => currentLocation == start,
 addUserInteractionTree(userInteractionTree);
 ```
 ### <a name="world"></a>Running the world
-`initialize()`
+* `initialize()`  
 You have to call this function first so that the initial `userInteractionObject` gets populated and the first scene is shown to the user.  
 Then do the following on every user action:
-`executeUserAction(text: string)`
+* `executeUserAction(text: string)`  
 Call this once the user has selected an action to execute (the parameter is the text of the user action). This will run the effect tree for that action.
-`worldTick()`
+* `worldTick()`  
 Call this to run the behavior trees for all the agents.
