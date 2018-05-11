@@ -39,7 +39,8 @@ The main idea behing the user interaction APIs is to allow the author to create 
 Keep in mind there are 3 behavior trees that are run:
 * Agent behavior trees
 * User interaction behavior trees
-* User action effect behavior trees
+* User action effect behavior trees  
+
 The framework communicates the results of the user interaction to the game using the `userInteractionObject`:  
 `userInteractionObject = {
   text: "",
@@ -47,8 +48,9 @@ The framework communicates the results of the user interaction to the game using
   actionEffectsText: ""
 }`
 * `text` is where the description text for a particular scene will go.
-* `userActionsText` is an **array** containing all the different texts for the actions to be presented to the user
+* `userActionsText` is an **array** containing all the different texts for the actions to be presented to the user for this scene
 * `actionEffectsText` is where the text describing the effect of an action the user takes will go  
+Think of this object as something containing all the info for the current scene shown to the user. 
 
 Following are the different building blocks to create interaction:
 #### Description text
@@ -62,15 +64,17 @@ Since most of the time the effect of an action would be to just set some variabl
 `displayActionEffectText(text: string)`
 This function will add the effect text to the `actionEffectsText` field of the `userInteractionObject`. This is not an `action` node like the two above, it is just a statement that can be added to your effect tree or your agent trees.  
 #### Putting it together
-You would create a user interaction tree like this:
-`var userInteractionTree = guard(() => currentLocation == start,
-sequence([
-displayDescriptionAction("You are at the start location"),
-addUserAction("Move to the next location", () => { 
-currentLocation = nextLocation;
-displayActionEffectText("You moved to the next location");
-}
-)
-])
+You would create a user interaction tree like this:  
+```
+var userInteractionTree = guard( () => currentLocation == start,
+    sequence([
+        displayDescriptionAction("You are at the start location"),
+        addUserAction("Move to the next location", () => { 
+            currentLocation = nextLocation;
+            displayActionEffectText("You moved to the next location");
+        }
+    )
+    ])
 );
 addUserInteractionTree(userInteractionTree);
+```
