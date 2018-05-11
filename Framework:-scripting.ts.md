@@ -4,9 +4,10 @@
 * [Defining state](#state)
 * [Agents-Behavior trees](#agents)
 * [User Interaction](#userinteraction)
+* [Running the world](#world)
 
 ### <a name="bt-nodes"></a>Behavior tree nodes
-There are 4 behavior tree nodes when constructing a behavior tree:
+There are 4 behavior tree nodes (defined as type `Tick` in the code) when constructing a behavior tree:
 * `sequence(astTicks)`  
   * astTicks is an **array** of behavior tree nodes
 * `selector(astTicks)`  
@@ -34,7 +35,12 @@ Any node and its children are executed by calling `execute(astTick)` where astTi
  This is used to create a mapping between an agent and its behavior tree.
 
 ### <a name="userinteraction"></a>User Interaction
-The main idea behing the user interaction APIs is to allow the author to create it using behavior trees. The framework communicates the results of the user interaction to the game using the `userInteractionObject`:  
+The main idea behing the user interaction APIs is to allow the author to create it using behavior trees.  
+Keep in mind there are 3 behavior trees that are run:
+* Agent behavior trees
+* User interaction behavior trees
+* User action effect behavior trees
+The framework communicates the results of the user interaction to the game using the `userInteractionObject`:  
 `userInteractionObject = {
   text: "",
   userActionsText: [],
@@ -42,4 +48,16 @@ The main idea behing the user interaction APIs is to allow the author to create 
 }`
 * `text` is where the description text for a particular scene will go.
 * `userActionsText` is an **array** containing all the different texts for the actions to be presented to the user
-* `actionEffectsText` is where the text describing the effect of an action the user takes will go
+* `actionEffectsText` is where the text describing the effect of an action the user takes will go  
+
+Following are the different building blocks to create interaction:
+#### Description text
+`displayDescriptionAction(text: String) : action`  
+This will return an `action` node (hence the Action term in the name of the function) which you can use to combine in your interaction behavior tree. When this node is executed in the interaction behavior tree, the text given in the parameter will be filled in `text` field of `userInteractionObject`.  
+#### User actions (their texts and their effects)
+`addUserActionTree(text: String, effectTree: Tick) : action`
+This will create a mapping internally in the framework between a user action text and the behavior tree to execute if the user selects that action. The function returns an `action` which can be used in the user interaction tree. The mapping is created only when this `action` node in the user interaction tree gets executed. The mapped behavior tree gets executed when the user selects that action (`executeUserAction(text: string)`).  
+Since most of the time the effect of an action would be to just set some variables without any kind of logic, you would be requiring just an `action` in the effect tree. To remove the boilerplate of writing an `action` with all of its parameters, there is another similar function `addUserAction(text: String, effect: () => any): action` which just takes the set of statements to run on the user action and internally creates an `action` node mapping to the user action text.
+#### Action effects text
+`displayActionEffectText(text: string)`
+This function will add the effect text to the `actionEffectsText` field of the userInteractionObject. This is not an `action` node like the two above, it is just a statment that can be added to your effect tree or your agent trees.
