@@ -60,4 +60,17 @@ This will create a mapping internally in the framework between a user action tex
 Since most of the time the effect of an action would be to just set some variables without any kind of logic, you would be requiring just an `action` in the effect tree. To remove the boilerplate of writing an `action` with all of its parameters, there is another similar function `addUserAction(text: String, effect: () => any): action` which just takes the set of statements to run on the user action and internally creates an `action` node mapping to the user action text.
 #### Action effects text
 `displayActionEffectText(text: string)`
-This function will add the effect text to the `actionEffectsText` field of the userInteractionObject. This is not an `action` node like the two above, it is just a statment that can be added to your effect tree or your agent trees.
+This function will add the effect text to the `actionEffectsText` field of the `userInteractionObject`. This is not an `action` node like the two above, it is just a statement that can be added to your effect tree or your agent trees.  
+#### Putting it together
+You would create a user interaction tree like this:
+`var userInteractionTree = guard(() => currentLocation == start,
+sequence([
+displayDescriptionAction("You are at the start location"),
+addUserAction("Move to the next location", () => { 
+currentLocation = nextLocation;
+displayActionEffectText("You moved to the next location");
+}
+)
+])
+);
+addUserInteractionTree(userInteractionTree);
