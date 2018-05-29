@@ -11,10 +11,20 @@ These instructions will get you a copy of the project up and running on your loc
 
 You will need to install nodejs and npm on your machine first
 
+##### Linux Computers
+
 ```
 apt-get install nodejs
 apt-get install npm
 ```
+
+##### Windows Computers 
+npm is bundled with node. Install [the .msi version](https://nodejs.org/en/download/) of node. npm is in it. 
+
+##### Mac Computers 
+npm is bundled with node. Install [the .pkg version](https://nodejs.org/en/download/) of node. npm is in it. 
+
+
 
 After cloning the project, you will need to install all the module dependencies via npm. Navigate to the project folder (make sure you're in it, there should be a package.json file) and run the command:
 
